@@ -7,6 +7,8 @@ site:
   friendshipLinks:
     - title: "Jotify"
       url: "https://jotify.me"
+    - title: "Github"
+      url: "https://github.com/daocatt/jotify-litedesk"
 
 folders:
   - id: "system"
