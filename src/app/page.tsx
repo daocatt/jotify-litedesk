@@ -123,18 +123,20 @@ export default function BioPage() {
           </div>
         </motion.header>
 
-        {/* Main Content (Dynamic Layout based on folder count) */}
+        {/* Main Content */}
         <motion.main 
           variants={itemAnimation}
-          className={
-            siteConfig.folders.length <= 6
-              ? "flex-1 w-full flex flex-wrap items-center justify-center gap-6 md:gap-10 p-8 max-w-6xl mx-auto content-center"
-              : "flex-1 w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-10 p-8 max-w-6xl mx-auto justify-items-center align-middle content-center"
-          }
+          className="flex-1 w-full flex items-center justify-center p-8 content-center"
         >
-          {siteConfig.folders.map((folder) => (
-            <AppFolder key={folder.id} folder={folder} />
-          ))}
+          <div className={
+            siteConfig.folders.length <= 6
+              ? "grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-10"
+              : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-10 w-full max-w-6xl"
+          }>
+            {siteConfig.folders.map((folder) => (
+              <AppFolder key={folder.id} folder={folder} />
+            ))}
+          </div>
         </motion.main>
 
         {/* Footer */}
