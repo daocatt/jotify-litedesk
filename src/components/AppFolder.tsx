@@ -5,7 +5,6 @@ import {
     motion,
     AnimatePresence,
 } from 'motion/react'
-import Image from 'next/image'
 
 interface AppItem {
     id: string
@@ -135,7 +134,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                 }}
                                 className="relative rounded-[10px] overflow-hidden bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)] aspect-square"
                             >
-                                <Image src={app.icon} alt={app.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                                <img src={app.icon} alt={app.title} className="w-full h-full object-cover" />
                             </motion.div>
                         ))}
                     </div>
@@ -237,7 +236,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                                 whileTap={{ scale: 0.94, filter: 'brightness(0.95)' }}
                                                 transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                                             >
-                                                <Image src={app.icon} alt={app.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                                                <img src={app.icon} alt={app.title} className="w-full h-full object-cover" />
                                             </motion.div>
 
                                             <span
@@ -297,8 +296,8 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                 title="Open application"
                                 onClick={() => setSelectedApp(null)}
                             >
-                                <div className="w-8 h-8 flex-shrink-0 rounded-lg overflow-hidden shadow-sm group-hover:shadow group-hover:scale-105 transition-all relative">
-                                    <Image src={selectedApp.icon} alt={selectedApp.title} fill style={{ objectFit: 'cover' }} unoptimized />
+                                <div className="w-8 h-8 flex-shrink-0 rounded-lg overflow-hidden shadow-sm group-hover:shadow group-hover:scale-105 transition-all">
+                                    <img src={selectedApp.icon} alt={selectedApp.title} className="w-full h-full object-cover" />
                                 </div>
                                 <span className="font-bold text-lg text-[#2c2416] border-b-[1.5px] border-dashed border-[#d6cdc0] group-hover:border-[#8b7355] max-w-[140px] md:max-w-[180px] overflow-hidden text-ellipsis whitespace-nowrap">
                                     {selectedApp.title}
