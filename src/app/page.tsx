@@ -129,9 +129,11 @@ export default function BioPage() {
           className="flex-1 w-full flex items-center justify-center p-8 content-center"
         >
           <div className={
-            siteConfig.folders.length <= 6
-              ? "grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-10"
-              : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-10 w-full max-w-6xl"
+            siteConfig.folders.length === 1
+              ? "flex flex-wrap justify-center gap-6 md:gap-10"
+              : siteConfig.folders.length <= 6
+                ? "grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-10"
+                : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-10 w-full max-w-6xl"
           }>
             {siteConfig.folders.map((folder) => (
               <AppFolder key={folder.id} folder={folder} />
