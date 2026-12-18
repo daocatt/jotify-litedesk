@@ -12,11 +12,13 @@ interface AppItem {
     quote: string
     icon: string
     url: string
+    hideLabel?: boolean
 }
 
 interface FolderData {
     id: string
     title: string
+    showTitle?: boolean
     apps: AppItem[]
 }
 
@@ -31,6 +33,7 @@ const CLOSED_H = 120
 
 export default function AppFolder({ folder }: AppFolderProps) {
     const { title, apps } = folder
+    const showTitle = folder.showTitle !== false
     const [isOpen, setIsOpen] = useState(false)
     const [selectedApp, setSelectedApp] = useState<AppItem | null>(null)
 
@@ -141,6 +144,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                 </motion.div>
 
                 {/* Folder name below when closed */}
+                {showTitle && (
                 <AnimatePresence>
                     {!isOpen && (
                         <motion.p
@@ -155,6 +159,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                         </motion.p>
                     )}
                 </AnimatePresence>
+                )}
             </div>
 
             {/* 2. Expanded Folder Modal overlay */}
@@ -172,6 +177,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                         />
 
                         {/* Centered Title */}
+                        {showTitle && (
                         <motion.div
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -183,6 +189,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                 {title}
                             </h1>
                         </motion.div>
+                        )}
 
                         {/* Centered Expanded Folder Modal */}
                         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
@@ -239,6 +246,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                                 <img src={app.icon} alt={app.title} className="w-full h-full object-cover" />
                                             </motion.div>
 
+                                            {!app.hideLabel && (
                                             <span
                                                 style={{
                                                     marginTop: 7,
@@ -255,6 +263,7 @@ export default function AppFolder({ folder }: AppFolderProps) {
                                             >
                                                 {app.title}
                                             </span>
+                                            )}
                                         </div>
                                     ))}
                                 </motion.div>

@@ -93,7 +93,7 @@ export default function BioPage() {
               transition={{ delay: 0.2 }}
               className="text-[#6b5c45] font-semibold text-xs tracking-widest uppercase"
             >
-              Loading Litedesk...
+              {siteConfig.site.loadingText}
             </motion.p>
           </motion.div>
         )}

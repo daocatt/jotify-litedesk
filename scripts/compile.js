@@ -26,10 +26,18 @@ function compile() {
     }
     
     const fileContents = fs.readFileSync(configYamlPath, 'utf8');
-    const data = yaml.load(fileContents);
+    const data = yaml.load(fileContents) || {};
+    data.site = data.site || {};
+
+    // Defaults keep configs written before a field existed compiling unchanged
+    if (!data.site.title) data.site.title = 'Litedesk';
+    if (!data.site.description) data.site.description = 'Your personalized litedesk.';
+    if (!data.site.copyright) data.site.copyright = 'Litedesk copyright @{year} by Jotify';
+    if (!data.site.loadingText) data.site.loadingText = 'Loading Litedesk...';
+    if (!data.site.favicon) data.site.favicon = '/fav.svg';
     
     // Copy favicon
-    if (data.site && data.site.favicon) {
+    if (data.site.favicon) {
         const favSrc = path.resolve(rootDir, data.site.favicon);
         if (fs.existsSync(favSrc)) {
             const ext = path.extname(favSrc);
@@ -59,9 +67,11 @@ function compile() {
                 data.site.logoSvg = '';
             }
         }
-    } else if (data.site && data.site.logoSvg) {
+    } else if (data.site.logoSvg) {
         // Fallback to legacy logoSvg property if it's there
         data.site.logoSvg = data.site.logoSvg.trim();
+    } else {
+        data.site.logoSvg = '';
     }
     
     // Copy app icons and map paths to public URLs
